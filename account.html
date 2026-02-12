@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Sign in or create your ReTech Hub account to track orders and manage your profile.">
+    <title>Account — ReTech Hub</title>
+    <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.0.3/src/regular/style.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body data-page="account">
+    <header id="app-header"></header>
+
+    <main>
+        <div class="page-header">
+            <div class="container">
+                <h1>My Account</h1>
+                <div class="breadcrumb">
+                    <a href="index.html">Home</a> <span>/</span> <span>Account</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- auth forms -->
+        <section class="section" id="auth-section">
+            <div class="auth-container">
+                <div class="auth-tabs">
+                    <button class="auth-tab active" data-form="login-form-container">Sign In</button>
+                    <button class="auth-tab" data-form="register-form-container">Register</button>
+                    <button class="auth-tab" data-form="reset-form-container">Reset</button>
+                </div>
+
+                <!-- login -->
+                <div class="auth-form active" id="login-form-container">
+                    <form id="login-form">
+                        <div class="form-group">
+                            <label for="login-email">Email</label>
+                            <input type="email" id="login-email" placeholder="your@email.com" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="login-password">Password</label>
+                            <input type="password" id="login-password" placeholder="••••••••" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-block">Sign In</button>
+                        <div class="form-message" id="login-message"></div>
+                    </form>
+                </div>
+
+                <!-- register -->
+                <div class="auth-form" id="register-form-container">
+                    <form id="register-form">
+                        <div class="form-group">
+                            <label for="register-name">Full Name</label>
+                            <input type="text" id="register-name" placeholder="John Doe" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="register-email">Email</label>
+                            <input type="email" id="register-email" placeholder="your@email.com" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="register-password">Password</label>
+                            <input type="password" id="register-password" placeholder="Min 6 characters" minlength="6"
+                                required>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-block">Create Account</button>
+                        <div class="form-message" id="register-message"></div>
+                    </form>
+                </div>
+
+                <!-- password reset -->
+                <div class="auth-form" id="reset-form-container">
+                    <form id="reset-form">
+                        <p style="margin-bottom: 1rem; font-size: 0.9rem; color: var(--text-secondary);">Enter your
+                            email and we'll send you a link to reset your password.</p>
+                        <div class="form-group">
+                            <label for="reset-email">Email</label>
+                            <input type="email" id="reset-email" placeholder="your@email.com" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-block">Send Reset Link</button>
+                        <div class="form-message" id="reset-message"></div>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- dashboard (shown after login) -->
+        <section class="dashboard" id="dashboard-section">
+            <div class="container">
+                <div class="dashboard-header">
+                    <div class="user-avatar" id="user-avatar">JD</div>
+                    <div class="user-info">
+                        <h2 id="user-name">User</h2>
+                        <p id="user-email">user@email.com</p>
+                        <p id="member-since" style="font-size: 0.8rem;">Member since —</p>
+                    </div>
+                    <button class="btn btn-outline btn-sm" id="sign-out-btn" style="margin-left: auto;">Sign
+                        Out</button>
+                </div>
+
+                <div class="dashboard-grid">
+                    <!-- order history -->
+                    <div class="dashboard-card">
+                        <h3>Order History</h3>
+                        <div id="orders-list">
+                            <p style="color: var(--text-muted); font-size: 0.85rem;">Loading orders...</p>
+                        </div>
+                    </div>
+
+                    <!-- settings -->
+                    <div class="dashboard-card">
+                        <h3>Account Settings</h3>
+                        <form id="settings-form">
+                            <div class="form-group">
+                                <label for="settings-name">Display Name</label>
+                                <input type="text" id="settings-name" placeholder="Your name">
+                            </div>
+                            <button type="submit" class="btn btn-primary btn-sm">Update Profile</button>
+                            <div class="form-message" id="settings-message"></div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer id="app-footer" class="footer"></footer>
+    <script src="script.js"></script>
+    <script type="module" src="firebase-service.js"></script>
+</body>
+
+</html>

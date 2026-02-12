@@ -1,0 +1,126 @@
+<!-- emailjs template for order confirmation -->
+<!-- paste this into the emailjs dashboard template editor -->
+<!-- template id: template_ak001bi -->
+
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+</head>
+
+<body style="margin: 0; padding: 0; background-color: #F5F5F5; font-family: 'Helvetica Neue', Arial, sans-serif;">
+    <table width="100%" cellpadding="0" cellspacing="0" style="background-color: #F5F5F5; padding: 40px 0;">
+        <tr>
+            <td align="center">
+                <table width="600" cellpadding="0" cellspacing="0"
+                    style="background-color: #FFFFFF; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 12px rgba(0,0,0,0.1);">
+                    <!-- header -->
+                    <tr>
+                        <td
+                            style="background: linear-gradient(135deg, #1A1A1A 0%, #2D2D2D 100%); padding: 40px; text-align: center;">
+                            <h1 style="margin: 0; font-size: 28px; font-weight: 800; color: #FFFFFF;">
+                                Re<span style="color: #00C9A7;">Tech</span> Hub
+                            </h1>
+                            <p style="margin: 12px 0 0; font-size: 14px; color: rgba(255,255,255,0.7);">Order Confirmed
+                                ✓</p>
+                        </td>
+                    </tr>
+
+                    <!-- body -->
+                    <tr>
+                        <td style="padding: 40px;">
+                            <h2 style="margin: 0 0 8px; font-size: 22px; color: #1A1A1A;">Thank you, {{customer_name}}!
+                            </h2>
+                            <p style="margin: 0 0 24px; font-size: 15px; color: #666; line-height: 1.7;">
+                                Your order has been confirmed and is being prepared. Here's a summary of your purchase.
+                            </p>
+
+                            <!-- order id -->
+                            <div
+                                style="background: linear-gradient(135deg, rgba(0,201,167,0.1) 0%, rgba(0,201,167,0.05) 100%); border: 1px solid rgba(0,201,167,0.2); border-radius: 12px; padding: 20px; text-align: center; margin-bottom: 24px;">
+                                <p
+                                    style="margin: 0; font-size: 12px; color: #00C9A7; font-weight: 600; text-transform: uppercase; letter-spacing: 1px;">
+                                    Order Reference</p>
+                                <p
+                                    style="margin: 8px 0 0; font-size: 18px; color: #1A1A1A; font-weight: 700; font-family: monospace;">
+                                    {{order_id}}</p>
+                            </div>
+
+                            <!-- items -->
+                            <h3 style="margin: 0 0 12px; font-size: 16px; color: #1A1A1A;">Items Ordered</h3>
+                            <div
+                                style="padding: 16px; background-color: #F5F5F5; border-radius: 8px; margin-bottom: 24px;">
+                                <pre
+                                    style="margin: 0; font-size: 14px; color: #333; line-height: 1.8; white-space: pre-wrap; font-family: 'Helvetica Neue', Arial, sans-serif;">{{order_items}}</pre>
+                            </div>
+
+                            <!-- totals -->
+                            <table width="100%" cellpadding="0" cellspacing="0" style="margin-bottom: 24px;">
+                                <tr>
+                                    <td
+                                        style="padding: 8px 0; font-size: 14px; color: #666; border-bottom: 1px solid #eee;">
+                                        Subtotal</td>
+                                    <td
+                                        style="padding: 8px 0; font-size: 14px; color: #333; text-align: right; border-bottom: 1px solid #eee;">
+                                        {{order_subtotal}}</td>
+                                </tr>
+                                <tr>
+                                    <td
+                                        style="padding: 8px 0; font-size: 14px; color: #666; border-bottom: 1px solid #eee;">
+                                        Discount</td>
+                                    <td
+                                        style="padding: 8px 0; font-size: 14px; color: #00C9A7; text-align: right; border-bottom: 1px solid #eee;">
+                                        {{order_discount}}</td>
+                                </tr>
+                                <tr>
+                                    <td
+                                        style="padding: 8px 0; font-size: 14px; color: #666; border-bottom: 1px solid #eee;">
+                                        Shipping</td>
+                                    <td
+                                        style="padding: 8px 0; font-size: 14px; color: #333; text-align: right; border-bottom: 1px solid #eee;">
+                                        {{order_shipping}}</td>
+                                </tr>
+                                <tr>
+                                    <td style="padding: 12px 0; font-size: 18px; font-weight: 700; color: #1A1A1A;">
+                                        Total</td>
+                                    <td
+                                        style="padding: 12px 0; font-size: 18px; font-weight: 700; color: #1A1A1A; text-align: right;">
+                                        {{order_total}}</td>
+                                </tr>
+                            </table>
+
+                            <!-- shipping address -->
+                            <h3 style="margin: 0 0 8px; font-size: 16px; color: #1A1A1A;">Shipping To</h3>
+                            <div
+                                style="padding: 16px; background-color: #F5F5F5; border-radius: 8px; margin-bottom: 24px;">
+                                <p style="margin: 0; font-size: 14px; color: #333; line-height: 1.6;">
+                                    {{customer_name}}<br>
+                                    {{shipping_address}}
+                                </p>
+                            </div>
+
+                            <p style="margin: 0; font-size: 13px; color: #999; line-height: 1.6;">
+                                If you have any questions about your order, reply to this email or contact us at <a
+                                    href="mailto:support@retechhub.com"
+                                    style="color: #00C9A7;">support@retechhub.com</a>.
+                            </p>
+                        </td>
+                    </tr>
+
+                    <!-- footer -->
+                    <tr>
+                        <td style="padding: 24px 40px; background-color: #1A1A1A; text-align: center;">
+                            <p style="margin: 0; font-size: 12px; color: rgba(255,255,255,0.5);">
+                                © 2025 ReTech Hub. All rights reserved.<br>
+                                Certified refurbished tech with a 12-month warranty.
+                            </p>
+                        </td>
+                    </tr>
+                </table>
+            </td>
+        </tr>
+    </table>
+</body>
+
+</html>

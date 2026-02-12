@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Complete your purchase at ReTech Hub. Secure checkout with promo codes and multiple payment options.">
+    <title>Checkout — ReTech Hub</title>
+    <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.0.3/src/regular/style.css">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+  <script>emailjs.init('pDN-uXyrNw8lH4oUo');</script>
+</head>
+
+<body data-page="checkout">
+    <header id="app-header"></header>
+
+    <main>
+        <div class="page-header">
+            <div class="container">
+                <h1>Checkout</h1>
+                <div class="breadcrumb">
+                    <a href="index.html">Home</a> <span>/</span> <a href="cart.html">Cart</a> <span>/</span>
+                    <span>Checkout</span>
+                </div>
+            </div>
+        </div>
+
+        <section class="section">
+            <div class="container">
+                <!-- empty state -->
+                <div class="cart-empty" id="checkout-empty" style="display: none;">
+                    <div style="font-size: 4rem; margin-bottom: 1rem;">🛒</div>
+                    <h2>Nothing to checkout</h2>
+                    <p>Your cart is empty. Add some items first.</p>
+                    <a href="shop.html" class="btn btn-primary" style="margin-top: 1rem;">Browse Products</a>
+                </div>
+
+                <!-- checkout content -->
+                <div class="checkout-container" id="checkout-content">
+                    <form class="checkout-form-section" id="checkout-form">
+                        <!-- shipping details -->
+                        <div>
+                            <h3 class="form-group-title">Shipping Details</h3>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="ship-name">Full Name</label>
+                                    <input type="text" id="ship-name" placeholder="John Doe" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="ship-email">Email</label>
+                                    <input type="email" id="ship-email" placeholder="john@example.com" required>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="ship-address">Address</label>
+                                <input type="text" id="ship-address" placeholder="123 High Street" required>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="ship-city">City</label>
+                                    <input type="text" id="ship-city" placeholder="London" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="ship-postcode">Postcode</label>
+                                    <input type="text" id="ship-postcode" placeholder="SW1A 1AA" required>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- delivery method -->
+                        <div>
+                            <h3 class="form-group-title">Delivery Method</h3>
+                            <div class="delivery-options">
+                                <label class="delivery-option selected">
+                                    <input type="radio" name="delivery" value="standard" checked>
+                                    <div>
+                                        <strong>Standard Delivery</strong>
+                                        <p style="font-size: 0.8rem; color: var(--text-muted);">3-5 business days · Free
+                                            over £50</p>
+                                    </div>
+                                </label>
+                                <label class="delivery-option">
+                                    <input type="radio" name="delivery" value="express">
+                                    <div>
+                                        <strong>Express Delivery</strong>
+                                        <p style="font-size: 0.8rem; color: var(--text-muted);">1-2 business days ·
+                                            £9.99</p>
+                                    </div>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- promo code -->
+                        <div>
+                            <h3 class="form-group-title">Promo Code</h3>
+                            <div class="promo-input-group">
+                                <input type="text" id="promo-input" placeholder="Enter code">
+                                <button type="button" class="btn btn-outline btn-sm" id="promo-btn">Apply</button>
+                            </div>
+                            <p class="promo-message" id="promo-message"></p>
+                        </div>
+
+                        <!-- payment -->
+                        <div>
+                            <h3 class="form-group-title">Payment Details</h3>
+                            <div class="form-group">
+                                <label for="card-number">Card Number</label>
+                                <div class="card-input-wrapper">
+                                    <input type="text" id="card-number" placeholder="1234 5678 9012 3456" maxlength="19"
+                                        required>
+                                    <span class="card-type-icon" id="card-type-icon"></span>
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="card-expiry">Expiry</label>
+                                    <input type="text" id="card-expiry" placeholder="MM/YY" maxlength="5" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="card-cvv">CVV</label>
+                                    <input type="text" id="card-cvv" placeholder="123" maxlength="4" required>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="card-name">Name on Card</label>
+                                <input type="text" id="card-name" placeholder="John Doe" required>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary btn-lg btn-block">Pay Now</button>
+                    </form>
+
+                    <!-- order summary sidebar -->
+                    <div class="cart-summary" id="checkout-summary"></div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer id="app-footer" class="footer"></footer>
+    <script src="script.js"></script>
+    <script type="module" src="firebase-service.js"></script>
+</body>
+
+</html>

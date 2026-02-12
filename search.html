@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Search for refurbished smartphones, tablets, and accessories at ReTech Hub.">
+    <title>Search — ReTech Hub</title>
+    <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.0.3/src/regular/style.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body data-page="search">
+    <header id="app-header"></header>
+
+    <main>
+        <section class="search-hero">
+            <div class="container">
+                <h1>Find Your Device</h1>
+                <p style="color: var(--text-secondary); max-width: 500px; margin: 0 auto;">Search our catalog of
+                    certified refurbished tech. Type to start searching.</p>
+                <div class="search-input-wrapper">
+                    <span class="search-icon"><i class="ph ph-magnifying-glass"></i></span>
+                    <input type="text" id="search-input" placeholder="Search phones, tablets, accessories..." autofocus>
+                    <div class="search-suggestions" id="search-suggestions"></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" style="padding-top: 0;">
+            <div class="container">
+                <p class="search-results-count" id="search-results-count"></p>
+                <div class="products-grid" id="search-results-grid"></div>
+            </div>
+        </section>
+    </main>
+
+    <footer id="app-footer" class="footer"></footer>
+    <script src="script.js"></script>
+</body>
+
+</html>
