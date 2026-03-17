@@ -370,7 +370,7 @@ const Cart = {
     });
   },
 
-  showNotification(message) {
+  showNotification(message, title = 'Added to Cart', icon = 'ph-check-circle') {
     // remove existing toast if any
     const existing = document.querySelector('.notification-toast');
     if (existing) existing.remove();
@@ -378,9 +378,9 @@ const Cart = {
     const toast = document.createElement('div');
     toast.className = 'notification-toast';
     toast.innerHTML = `
-      <span class="toast-icon"><i class="ph ph-check-circle"></i></span>
+      <span class="toast-icon"><i class="ph ${icon}"></i></span>
       <div class="toast-content">
-        <h4>Added to Cart</h4>
+        <h4>${title}</h4>
         <p>${message}</p>
       </div>
     `;
@@ -482,7 +482,20 @@ const Filters = {
       return;
     }
 
-    container.innerHTML = products.map((product, index) => `
+    container.innerHTML = products.map((product, index) => {
+      // generate star rating based on grade
+      const gradeRatings = { 'Grade A': 5, 'Grade A-': 4.5, 'Grade B+': 4, 'Grade B': 3.5, 'Grade C': 3 };
+      const rating = gradeRatings[product.grade] || 4;
+      const fullStars = Math.floor(rating);
+      const hasHalf = rating % 1 !== 0;
+      let stars = '';
+      for (let i = 0; i < fullStars; i++) stars += '<i class="ph-fill ph-star"></i>';
+      if (hasHalf) stars += '<i class="ph-fill ph-star-half"></i>';
+      for (let i = fullStars + (hasHalf ? 1 : 0); i < 5; i++) stars += '<i class="ph ph-star"></i>';
+
+      const savingsPercent = Math.round((1 - product.price / product.originalPrice) * 100);
+
+      return `
       <div class="product-card reveal reveal-delay-${(index % 4) + 1}">
         <a href="product.html?id=${product.id}" class="product-card-link">
           <div class="product-card-image">
@@ -493,6 +506,7 @@ const Filters = {
           <div class="product-card-info">
             <span class="product-category">${product.category}</span>
             <h3>${product.name}</h3>
+            <div class="product-stars">${stars} <span class="rating-text">${rating.toFixed(1)}</span></div>
             <div class="product-meta">
               <span class="product-meta-tag">${product.storage}</span>
               <span class="product-meta-tag">${product.color}</span>
@@ -501,11 +515,15 @@ const Filters = {
             <div class="product-price">
               <span class="current-price">£${product.price.toFixed(2)}</span>
               <span class="original-price">£${product.originalPrice.toFixed(2)}</span>
+              <span class="savings-tag">-${savingsPercent}%</span>
             </div>
           </div>
         </a>
+        <button class="card-add-to-cart" onclick="event.preventDefault(); event.stopPropagation(); Cart.add(${product.id});">
+          <i class="ph ph-shopping-cart-simple"></i> Add to Cart
+        </button>
       </div>
-    `).join('');
+    `}).join('');
 
     // re-init scroll reveal for new cards
     initScrollReveal();
@@ -861,7 +879,7 @@ function initHomepage() {
       subs.push({ email, date: new Date().toISOString() });
       localStorage.setItem('retech_newsletter', JSON.stringify(subs));
       emailInput.value = '';
-      Cart.showNotification('Thanks for subscribing! 🎉');
+      Cart.showNotification('You\'ll receive our latest deals and tips.', 'Subscribed! 🎉', 'ph-envelope-simple');
     });
   }
 }
@@ -1454,7 +1472,7 @@ function checkOrderSuccess() {
   const urlParams = new URLSearchParams(window.location.search);
   const orderId = urlParams.get('order');
   if (orderId) {
-    Cart.showNotification('Order ' + orderId + ' confirmed! Thank you for your purchase.');
+    Cart.showNotification('Order ' + orderId + ' confirmed! Thank you for your purchase.', 'Order Placed', 'ph-package');
     // clean url
     window.history.replaceState({}, '', window.location.pathname);
   }
